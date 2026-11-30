@@ -100,6 +100,15 @@ class Sampler
 		void save_levels() const;
 		void save_particle();
 
+		// Persistent output streams (opened lazily, closed at the end of run())
+		std::ofstream sample_stream;
+		std::ofstream sample_info_stream;
+		// Flush to the OS every this many saves
+		unsigned int flush_interval = 1;
+
+		void open_output_streams();
+		void close_output_streams();
+
 	public:
 		Sampler () {};
 
