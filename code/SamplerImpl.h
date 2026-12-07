@@ -2,7 +2,6 @@
 #include <iostream>
 #include <fstream>
 #include <functional>
-#include <thread>
 #include <algorithm>
 #include <iomanip>
 #include "Utils.h"
@@ -129,6 +128,9 @@ void Sampler<ModelType>::run(unsigned int thin, bool show_progress_bar)
 #else
 	for(size_t i=0; i<threads.size(); ++i) run_thread(i);
 #endif
+
+	save_levels();  // final, up-to-date log_X values and visit counts
+	close_output_streams();
 
 	// Save the sampler state to a file.
 	std::fstream fout("sampler_state.txt", std::ios::out);

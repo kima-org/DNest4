@@ -5,6 +5,7 @@
 #include <thread>
 #include <ostream>
 #include <istream>
+#include <fstream>
 #include "LikelihoodType.h"
 #include "Options.h"
 #include "Level.h"
